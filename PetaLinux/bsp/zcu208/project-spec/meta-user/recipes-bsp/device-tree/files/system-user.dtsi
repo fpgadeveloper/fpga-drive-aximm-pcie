@@ -20,3 +20,13 @@
       stdout-path = "serial0:115200n8";
    };
 };
+
+/* SD card (sdhci1 / ff170000.mmc): no-1-8-v keeps the card at 3.3 V signalling
+ * (no switch to the 1.8 V UHS-I modes; high speed, up to 50 MHz), and
+ * disable-wp ignores the write-protect input, which this board's PS
+ * configuration does not have. Both match AMD's ZCU208 device tree
+ * (zynqmp-zcu208-revA.dts, &sdhci1). */
+&sdhci1 {
+   no-1-8-v;
+   disable-wp;
+};
